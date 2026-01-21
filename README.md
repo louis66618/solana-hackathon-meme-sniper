@@ -1,7 +1,7 @@
-# 🎯 Meme Sniper Bot - Solana Alpha Hunter Tool
+# 🎯 Meme Sniper Bot - Solana Trading Bot
 
-> Solana 线上黑客松 2026 - Alpha Hunter Tools 赛道
-> Solana Online Hackathon 2026 - Alpha Hunter Tools Track
+> Solana 线上黑客松 2026 - Trading & Strategy Bots 赛道
+> Solana Online Hackathon 2026 - Trading & Strategy Bots Track
 
 ## 📖 项目简介 / Project Overview
 
@@ -22,7 +22,7 @@
 | 项目 | 详情 |
 |------|------|
 | **主办方** | @trendsdotfun & @Solana_zh |
-| **赛道** | Alpha Hunter Tools (Alpha 挖掘工具) |
+| **赛道** | Trading & Strategy Bots (交易与策略机器人) |
 | **提交截止** | 2026年1月28日 香港 19:00 |
 | **奖金池** | 20,000 USDC + 5,000 USDC 权益 |
 
@@ -211,7 +211,7 @@ REDIS_URL=redis://localhost:6379
 ## 👥 团队 / Team
 
 - **开发者**: Louis (louis66618@gmail.com)
-- **赛道**: Alpha Hunter Tools
+- **赛道**: Trading & Strategy Bots
 
 ---
 

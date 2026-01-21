@@ -24,7 +24,7 @@
 ```
 🎯 Solana Hackathon Submission!
 
-🏷️ Track: Alpha Hunter Tools
+🏷️ Track: Trading & Strategy Bots
 🔧 Project: Meme Sniper Bot
 🚀 Real-time Meme Coin Discovery & Analysis
 
@@ -102,7 +102,7 @@ Demo Video: [Your Video Link - 待添加 / To be added]
 ### 🎯 黑客松要求 / Hackathon Requirements
 
 - [ ] 艾特了 @trendsdotfun 和 @solana_zh
-- [ ] 明确标注了参赛赛道 (Alpha Hunter Tools)
+- [ ] 明确标注了参赛赛道 (Trading & Strategy Bots)
 - [ ] 包含项目概览
 - [ ] 提供了所有相关链接
 
