@@ -15,6 +15,12 @@ import dotenv from 'dotenv';
 import { getHeliusWebSocket } from './services/helius.js';
 import { getRugCheckService } from './services/rugcheck.js';
 
+// Import routes / 导入路由
+import tradeRoutes from './routes/trade.js';
+
+// Import bot / 导入机器人
+import { startBot, getNotifier, getBot } from '../bot/index.js';
+
 // Load environment variables / 加载环境变量
 dotenv.config();
 
@@ -136,6 +142,10 @@ app.get('/api/pools/top/:limit?', (req, res) => {
     pools,
   });
 });
+
+// ===== Trade Routes =====
+// ===== 交易路由 =====
+app.use('/api', tradeRoutes);
 
 // ===== Start Server =====
 // ===== 启动服务器 =====
@@ -263,6 +273,19 @@ async function initializeHeliusWebSocket() {
         // Broadcast to frontend / 广播到前端
         broadcastPool(enrichedPool);
 
+        // Send Telegram notification for high-score pools / 为高分池发送 Telegram 通知
+        if (enrichedPool.rugScore >= 70) {
+          try {
+            const notifier = getNotifier();
+            if (notifier && getBot()) {
+              const result = await notifier.sendPoolAlert(enrichedPool);
+              console.log(`📢 Telegram notification sent: ${result.notified} users notified / ${result.notified} 个用户收到通知`);
+            }
+          } catch (error) {
+            console.error('Failed to send Telegram notification / 发送 Telegram 通知失败:', error.message);
+          }
+        }
+
         // Log result / 记录结果
         console.log(`✅ Pool analyzed: Score ${rugResult.rugScore}/100 (${rugResult.riskLevel})`);
 
@@ -283,6 +306,33 @@ async function initializeHeliusWebSocket() {
 setTimeout(() => {
   initializeHeliusWebSocket();
 }, 2000);
+
+// ===== Initialize Telegram Bot =====
+// ===== 初始化 Telegram 机器人 =====
+
+function initializeTelegramBot() {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+
+  if (!botToken) {
+    console.warn('⚠️ TELEGRAM_BOT_TOKEN not set. Telegram bot disabled.');
+    console.warn('⚠️ TELEGRAM_BOT_TOKEN 未设置。Telegram 机器人已禁用。');
+    console.warn('Set TELEGRAM_BOT_TOKEN in .env to enable Telegram notifications.');
+    console.warn('在 .env 中设置 TELEGRAM_BOT_TOKEN 以启用 Telegram 通知。');
+    return;
+  }
+
+  try {
+    startBot();
+    console.log('✅ Telegram bot initialized / Telegram 机器人已初始化');
+  } catch (error) {
+    console.error('❌ Failed to initialize Telegram bot / 初始化 Telegram 机器人失败:', error);
+  }
+}
+
+// Initialize Telegram bot after a delay / 延迟初始化 Telegram 机器人
+setTimeout(() => {
+  initializeTelegramBot();
+}, 3000);
 
 // ===== Graceful Shutdown / 优雅关闭 =====
 

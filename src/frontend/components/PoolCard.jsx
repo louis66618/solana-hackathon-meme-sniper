@@ -8,7 +8,7 @@
 
 import { useState } from 'react';
 
-function PoolCard({ pool }) {
+function PoolCard({ pool, onBuy }) {
   const [expanded, setExpanded] = useState(false);
 
   if (!pool) return null;
@@ -101,7 +101,10 @@ function PoolCard({ pool }) {
 
         {/* Action Buttons / 操作按钮 */}
         <div className="flex gap-2">
-          <button className="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded font-semibold transition">
+          <button
+            onClick={() => onBuy && onBuy(pool)}
+            className="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded font-semibold transition"
+          >
             🛒 Buy / 买入
           </button>
           <button

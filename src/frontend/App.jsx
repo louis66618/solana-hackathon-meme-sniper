@@ -6,11 +6,31 @@
  * 主应用组件，包含布局和路由
  */
 
+import { useState } from 'react';
 import useWebSocket from './hooks/useWebSocket';
+import useWallet from './hooks/useWallet';
 import PoolList from './components/PoolList';
+import BuyModal from './components/BuyModal';
 
 function App() {
   const { connected, pools, error, reconnect } = useWebSocket();
+  const wallet = useWallet();
+
+  // Buy modal state / 买入模态框状态
+  const [buyModalOpen, setBuyModalOpen] = useState(false);
+  const [selectedPool, setSelectedPool] = useState(null);
+
+  // Handle buy button click / 处理买入按钮点击
+  const handleBuyClick = (pool) => {
+    setSelectedPool(pool);
+    setBuyModalOpen(true);
+  };
+
+  // Close buy modal / 关闭买入模态框
+  const handleCloseBuyModal = () => {
+    setBuyModalOpen(false);
+    setSelectedPool(null);
+  };
 
   return (
     <div className="min-h-screen bg-gray-900">
@@ -38,6 +58,20 @@ function App() {
             <div className="text-sm text-gray-400">
               <span>{pools.length}</span> Pools
             </div>
+
+            {/* Wallet Connect Button / 钱包连接按钮 */}
+            <button
+              onClick={wallet.connected ? wallet.disconnect : wallet.connect}
+              className={`px-4 py-2 rounded font-semibold text-sm transition ${
+                wallet.connected
+                  ? 'bg-purple-600 hover:bg-purple-700 text-white'
+                  : 'bg-purple-900 hover:bg-purple-800 text-purple-200 border border-purple-700'
+              }`}
+            >
+              {wallet.connected
+                ? wallet.shortAddress || 'Connected'
+                : 'Connect Wallet / 连接钱包'}
+            </button>
 
             {/* Reconnect Button / 重连按钮 */}
             {!connected && (
@@ -105,7 +139,7 @@ function App() {
               </h2>
             </div>
 
-            <PoolList pools={pools} loading={!connected && pools.length === 0} />
+            <PoolList pools={pools} loading={!connected && pools.length === 0} onBuy={handleBuyClick} />
           </section>
         )}
       </main>
@@ -122,6 +156,14 @@ function App() {
           </div>
         </div>
       </footer>
+
+      {/* Buy Modal / 买入模态框 */}
+      <BuyModal
+        pool={selectedPool}
+        isOpen={buyModalOpen}
+        onClose={handleCloseBuyModal}
+        wallet={wallet}
+      />
     </div>
   );
 }

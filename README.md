@@ -210,15 +210,25 @@ REDIS_URL=redis://localhost:6379
 
 ## 👥 团队 / Team
 
-- **开发者**: [你的名字]
-- **导师**: Claude AI
+- **开发者**: Louis (louis66618@gmail.com)
 - **赛道**: Alpha Hunter Tools
 
 ---
 
 ## 📝 License
 
-MIT License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+**Summary**:
+- ✅ Free to use for personal and commercial projects
+- ✅ Free to modify and distribute
+- ✅ No warranty provided (use at your own risk)
+
+### ⚠️ Disclaimer
+
+This tool is for educational and informational purposes only. Using this software for trading involves significant financial risk, and you are solely responsible for your trading decisions. The authors are not responsible for any financial losses incurred through the use of this software.
+
+**本软件仅供教育和信息用途。使用本软件进行交易涉及重大财务风险，您需自行承担交易责任。作者不对因使用本软件而造成的任何财务损失负责。**
 
 ---
 

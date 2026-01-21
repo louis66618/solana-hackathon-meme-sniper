@@ -9,7 +9,7 @@
 import { useState, useMemo } from 'react';
 import PoolCard from './PoolCard';
 
-function PoolList({ pools = [], loading = false }) {
+function PoolList({ pools = [], loading = false, onBuy }) {
   // Filter state / 筛选状态
   const [filter, setFilter] = useState('all'); // all, high, medium, low
   const [sortBy, setSortBy] = useState('latest'); // latest, score, liquidity
@@ -144,7 +144,7 @@ function PoolList({ pools = [], loading = false }) {
       {!loading && filteredPools.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredPools.map(pool => (
-            <PoolCard key={pool.address} pool={pool} />
+            <PoolCard key={pool.address} pool={pool} onBuy={onBuy} />
           ))}
         </div>
       )}

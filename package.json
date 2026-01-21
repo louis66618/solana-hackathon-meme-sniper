@@ -9,7 +9,11 @@
     "dev:frontend": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "bot": "node src/bot/index.js"
+    "bot": "node src/bot/index.js",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
     "@solana/web3.js": "^1.95.0",
@@ -42,6 +46,6 @@
     "hackathon",
     "alpha-hunter"
   ],
-  "author": "Your Team",
+  "author": "Louis <louis66618@gmail.com>",
   "license": "MIT"
 }

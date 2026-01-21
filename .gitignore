@@ -62,3 +62,19 @@ temp/
 wallet/
 *.keypair
 keypairs/
+
+# ============================================
+# 📚 Development Documentation / 开发文档
+# (Internal docs, not needed for users to run the app)
+# (内部文档，用户运行应用不需要)
+# ============================================
+
+# Development guides / 开发指南
+TEST_STEPS.md
+NAVIGATION.md
+MEMORY.md
+docs/DOCUMENTATION_GUIDE.md
+
+# .specify kit (Internal development planning tool)
+# .specify 工具包（内部开发规划工具）
+.specify/

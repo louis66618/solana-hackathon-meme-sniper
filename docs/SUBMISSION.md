@@ -41,10 +41,10 @@ Tech Stack:
 • Chain: Solana Web3.js + Helius RPC
 • Real-time: WebSocket + Redis
 
-GitHub: [Your Repo Link]
-Demo: [Your Demo Link]
+GitHub: https://github.com/louis66618/solana-hackathon-meme-sniper
+Demo: [Your Demo Link - 待添加 / To be added]
 
-Built with ❤️ for @Solana_zh x @trendsdotfun
+Built with ❤️ for @Solana_zh x @trendsdotfun by @Louis
 
 #Solana #Hackathon #AlphaHunter
 ```
@@ -62,11 +62,11 @@ Built with ❤️ for @Solana_zh x @trendsdotfun
 ```
 🔗 Links:
 
-GitHub Repository: https://github.com/your-repo
-Live Demo: https://your-demo-url.com
-Demo Video: https://youtube.com/your-video
+GitHub Repository: https://github.com/louis66618/solana-hackathon-meme-sniper
+Live Demo: [Your Demo Link - 待添加 / To be added]
+Demo Video: [Your Video Link - 待添加 / To be added]
 
-📧 Contact: your-email@example.com
+📧 Contact: louis66618@gmail.com
 
 🙏 Thanks judges for reviewing! 🔥
 ```
@@ -165,9 +165,10 @@ Demo Video: https://youtube.com/your-video
 
 ## 📧 联系方式 / Contact
 
-如果有任何问题，可以在 Twitter 上联系：
-- 项目 Twitter: [@your_twitter_handle]
-- Email: your-email@example.com
+如果有任何问题，可以通过以下方式联系：
+- **Email**: louis66618@gmail.com
+- **GitHub**: https://github.com/louis66618
+- **Twitter**: [@your_twitter_handle - 待添加]
 
 ---
 
